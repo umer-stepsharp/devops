@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  server:
+   build: ./server
+   container_name: express-server
+   ports:
+     - "4000:4000"
+   networks:
+     - devops-network  
+   restart: unless-stopped  
+  client:
+   build: ./client/frontend
+   container_name: react-client
+   ports:
+     - "3000:3000"
+   networks:
+     - devops-network
+   depends_on:                      # starts server before client
+     - server   
+   restart: unless-stopped      
+
+networks:
+  devops-network:
+    driver: bridge  
